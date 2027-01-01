@@ -12,6 +12,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Times New Roman", Times, Georgia, serif;
       font-size: 1.08rem;
@@ -40,6 +44,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
     }
 
     .brand {
@@ -125,10 +132,23 @@
 
     .section h3 {
       font-size: 1.75rem;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       text-align: center;
       color: #0f766e;
       font-weight: 700;
+    }
+
+    .walkin-banner {
+      background: #e6f4f1;
+      color: #0f766e;
+      border: 2px solid #0f766e;
+      border-radius: 8px;
+      padding: 12px 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.12rem;
+      max-width: 560px;
+      margin: 0 auto 28px;
     }
 
     .grid {
@@ -326,7 +346,7 @@
   </style>
 </head>
 
-<body>
+<body id="home">
 
   <div class="demo-banner">
     Sample Website Proposal — Using repo sample assets (excluding owner &amp; banner files).
@@ -338,10 +358,10 @@
       <h1>Saja Medium Clinic | ሳጃ መካከለኛ ክሊኒክ</h1>
     </div>
     <nav>
-      <a href="#owner">Owner</a>
-      <a href="#gallery">Facility</a>
-      <a href="#services">Services</a>
-      <a href="#appointment">Book</a>
+      <a href="#home">Home</a>
+      <a href="#services">Our Services</a>
+      <a href="#contact">Contact</a>
+      <a href="#about">About Us</a>
     </nav>
   </header>
 
@@ -352,68 +372,17 @@
       Open Mon – Sunday, 24/7 |
       Modern Diagnostics &amp; Experienced Community Care
     </p>
-    <a href="#appointment" class="btn">Book Appointment</a>
+    <a href="#contact" class="btn">Book Appointment</a>
     <a href="tel:+251935107430" class="btn btn-outline">Call Now</a>
   </section>
 
-  <section id="owner" class="section">
-    <h3>Clinic Founder &amp; Owner</h3>
-    <div class="owner-box">
-      <img
-        src="edimeaelem.png"
-        alt="Edimealem, owner of Saja Medium Clinic"
-      />
-      <div>
-        <span class="badge">Proposal Sample Profile</span>
-        <h4>Edimealem</h4>
-        <p>
-          Founder &amp; Owner, Saja Medium Clinic (ሳጃ መካከለኛ ክሊኒክ).
-          Dedicated to accessible community healthcare, accurate diagnostics, and compassionate patient-centered service.
-        </p>
-        <p style="margin-top: 12px; font-size: 0.92rem; color: #64748b;">
-          <em>Note: Sample proposal layout excluding previous owner and banner files.</em>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery" class="section">
-    <h3>Clinic Facility &amp; Environment</h3>
-    <div class="grid">
-      <div class="card">
-        <img
-          src="clinic-compound.jpg"
-          alt="Saja Medium Clinic compound and entrance"
-          class="card-img"
-        />
-        <h4>Clinic Compound</h4>
-        <p>Main building, entrance, and patient waiting area.</p>
-      </div>
-
-      <div class="card">
-        <img
-          src="clinic-event.jpg"
-          alt="Saja Medium Clinic event and community gathering"
-          class="card-img"
-        />
-        <h4>Facility &amp; Community</h4>
-        <p>Expanded medium clinic facility serving local families.</p>
-      </div>
-
-      <div class="card">
-        <img
-          src="background.PNG"
-          alt="Clinic background visual"
-          class="card-img"
-        />
-        <h4>Clinic Overview</h4>
-        <p>Clean, organized environment for routine and urgent care.</p>
-      </div>
-    </div>
-  </section>
-
+  <!-- MEDICAL SERVICES -->
   <section id="services" class="section">
     <h3>Our Medical Services</h3>
+    <div class="walkin-banner">
+      Lifeline Clinic — Accepting New Patients &amp; Walk-Ins Welcome
+    </div>
+
     <div class="grid">
       <div class="card">
         <img
@@ -457,8 +426,73 @@
     </div>
   </section>
 
-  <section id="appointment" class="section">
-    <h3>Request an Appointment</h3>
+  <!-- ABOUT US / OWNER -->
+  <section id="about" class="section">
+    <h3>About Us &amp; Clinic Founder</h3>
+    <div class="owner-box">
+      <img
+        src="edimeaelem.png"
+        alt="Edimealem, owner of Saja Medium Clinic"
+      />
+      <div>
+        <span class="badge">Established May 20, 2015 • Proposal Sample Profile</span>
+        <h4>Edimealem</h4>
+        <p>
+          Founder &amp; Owner of <strong>Saja Medium Clinic (ሳጃ መካከለኛ ክሊኒክ)</strong>.
+          Since <strong>May 20, 2015</strong>, our clinic has stood for trusted neighborhood care—combining
+          modern diagnostics, attentive clinicians, and a calm, respectful space where families feel heard from
+          the moment they walk through the door.
+        </p>
+        <p style="margin-top: 10px;">
+          Whether a patient comes in for a routine check-up, pediatric guidance, or same-day lab clarity,
+          our promise remains simple: accurate answers, compassionate hands, and care around the clock.
+        </p>
+        <p style="margin-top: 12px; font-size: 0.92rem; color: #64748b;">
+          <em>Note: Sample proposal layout excluding previous owner and banner files.</em>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLINIC FACILITY -->
+  <section id="gallery" class="section">
+    <h3>Clinic Facility &amp; Environment</h3>
+    <div class="grid">
+      <div class="card">
+        <img
+          src="clinic-compound.jpg"
+          alt="Saja Medium Clinic compound and entrance"
+          class="card-img"
+        />
+        <h4>Clinic Compound</h4>
+        <p>Main building, entrance, and patient waiting area.</p>
+      </div>
+
+      <div class="card">
+        <img
+          src="clinic-event.jpg"
+          alt="Saja Medium Clinic event and community gathering"
+          class="card-img"
+        />
+        <h4>Facility &amp; Community</h4>
+        <p>Expanded medium clinic facility serving local families.</p>
+      </div>
+
+      <div class="card">
+        <img
+          src="background.PNG"
+          alt="Clinic background visual"
+          class="card-img"
+        />
+        <h4>Clinic Overview</h4>
+        <p>Clean, organized environment for routine and urgent care.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / APPOINTMENT FORM -->
+  <section id="contact" class="section">
+    <h3>Contact &amp; Request an Appointment</h3>
     <form onsubmit="alert('Thank you! Your sample appointment request was received.'); return false;">
       <label for="name">Full Name</label>
       <input type="text" id="name" placeholder="Enter your name" required />
