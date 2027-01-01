@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirubel Medium Clinic | ኪሩቤል መካከለኛ ክሊኒክ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.72;
+      color: #1f2933;
+      background: #f6f4ef;
+      letter-spacing: 0.01em;
+    }
+    header {
+      background: #0f766e;
+      color: #fff;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.45rem; font-weight: 700; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 1.02rem;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover { border-bottom-color: #fde68a; }
+    .hero {
+      background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.72)),
+                  url("images/clinic-compound.jpg") center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 72px 22px;
+    }
+    .hero h2 { font-size: 2.2rem; line-height: 1.25; margin-bottom: 12px; font-weight: 700; }
+    .hero p { max-width: 62ch; margin: 0 auto 26px; color: #e6f4f1; font-size: 1.12rem; }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #f59e0b;
+      color: #111827;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 4px;
+    }
+    .btn-outline { background: transparent; border: 2px solid #fff; color: #fff; }
+    .section { max-width: 1040px; margin: 48px auto; padding: 0 22px; }
+    .section h3 {
+      font-size: 1.7rem;
+      margin-bottom: 24px;
+      text-align: center;
+      color: #0f766e;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 22px;
+      border-radius: 8px;
+      border: 1px solid #e5e0d5;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .card-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      display: block;
+      background: #e5e7eb;
+    }
+    .owner-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      align-items: center;
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #e5e0d5;
+    }
+    .owner-box img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .card h4 { margin-bottom: 8px; color: #0f766e; font-size: 1.22rem; }
+    .card p { max-width: 42ch; color: #334155; }
+    form {
+      background: #fff;
+      padding: 28px;
+      border-radius: 8px;
+      border: 1px solid #e5e0d5;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    label { display: block; margin-top: 14px; font-weight: 700; font-size: 1.02rem; }
+    input, select, button {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 6px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      background: #fcfcfb;
+    }
+    button {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    button:hover { background: #115e59; }
+    footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 28px 18px;
+      margin-top: 52px;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #15803d;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Kirubel Medium Clinic | ኪሩቤል መካከለኛ ክሊኒክ</h1>
+    <nav>
+      <a href="#owner">Owner</a>
+      <a href="#gallery">Photos</a>
+      <a href="#services">Services</a>
+      <a href="#appointment">Book</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Kirubel Medium Clinic</h2>
+    <p>ኪሩቤል መካከለኛ ክሊኒክ — Open Mon – Sunday, 24/7 | Modern Diagnostics &amp; Experienced Care</p>
+    <a href="#appointment" class="btn">Book Appointment</a>
+    <a href="tel:+251935107430" class="btn btn-outline">Call Now</a>
+  </section>
+
+  <section id="owner" class="section">
+    <h3>Clinic Founder &amp; Owner</h3>
+    <div class="owner-box">
+      <img src="images/krubel-owner.jpg" alt="Dr. Kirubel, owner of Kirubel Medium Clinic" />
+      <div>
+        <h4>Dr. Kirubel</h4>
+        <p>Founder &amp; Owner, Kirubel Medium Clinic (ኪሩቤል መካከለኛ ክሊኒክ). Dedicated to accessible community healthcare, diagnostics, and patient-centered service.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <h3>Clinic Banner &amp; Facility</h3>
+    <div class="grid">
+      <div class="card">
+        <img src="images/banner.jpg" alt="Kirubel Medium Clinic service banner" class="card-img" />
+        <h4>Service Banner</h4>
+        <p>Official signage for ኪሩቤል መካከለኛ ክሊኒክ.</p>
+      </div>
+      <div class="card">
+        <img src="images/clinic-compound.jpg" alt="Kirubel Medium Clinic building and compound" class="card-img" />
+        <h4>Clinic Compound</h4>
+        <p>Main building, entrance, and patient waiting area.</p>
+      </div>
+      <div class="card">
+        <img src="images/clinic-event.jpg" alt="Kirubel Medium Clinic inauguration and community gathering" class="card-img" />
+        <h4>Facility &amp; Community</h4>
+        <p>Expanded medium clinic facility serving local families.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h3>Our Medical Services</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>General Consultation</h4>
+        <p>Routine check-ups, fever, blood pressure, and chronic care follow-ups.</p>
+      </div>
+      <div class="card">
+        <h4>Pediatrics</h4>
+        <p>Child growth monitoring, vaccinations, and pediatric illness treatment.</p>
+      </div>
+      <div class="card">
+        <h4>Lab &amp; Diagnostics</h4>
+        <p>Fast blood tests, urinalysis, and ultrasound screening on-site.</p>
+      </div>
+      <div class="card">
+        <h4>Dental Care</h4>
+        <p>Cleanings, fillings, extractions, and preventive oral check-ups.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="appointment" class="section">
+    <h3>Request an Appointment</h3>
+    <form onsubmit="alert('Thank you! Your request was received. We will call to confirm.'); return false;">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="09..." required />
+
+      <label for="dept">Department</label>
+      <select id="dept">
+        <option>General Consultation</option>
+        <option>Pediatrics</option>
+        <option>Lab &amp; Diagnostics</option>
+        <option>Dental Care</option>
+      </select>
+
+      <label for="day">Preferred Day</label>
+      <input type="date" id="day" required />
+
+      <button type="submit">Send Request</button>
+    </form>
+  </section>
+
+  <footer>
+    <p><strong>Kirubel Medium Clinic (ኪሩቤል መካከለኛ ክሊኒክ)</strong> | Addis Abeba – Jimma, Saja town | Phone: +251 935107430</p>
+    <p>Verify official phone number and Google Maps link with Dr. Kirubel before publishing.</p>
+  </footer>
+
+  <a href="https://wa.me/251935107430" class="whatsapp-btn" target="_blank">WhatsApp Us</a>
+
+</body>
+</html>
