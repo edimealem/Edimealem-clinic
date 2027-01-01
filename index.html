@@ -17,7 +17,7 @@
     }
 
     body {
-      font-family: "Times New Roman", Times, Georgia, serif;
+      font-family: "Times New Roman", Times, Georgia, "Nyala", "Abyssinica SIL", serif;
       font-size: 1.08rem;
       line-height: 1.72;
       color: #1f2933;
@@ -38,7 +38,7 @@
     header {
       background: #0f766e;
       color: #fff;
-      padding: 18px 28px;
+      padding: 16px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -65,20 +65,57 @@
     }
 
     header h1 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     nav a {
       color: #fff;
       text-decoration: none;
-      margin-left: 18px;
+      margin-left: 10px;
       font-size: 1.02rem;
       border-bottom: 1px solid transparent;
     }
 
     nav a:hover {
       border-bottom-color: #fde68a;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.25);
+      padding: 4px;
+      border-radius: 6px;
+    }
+
+    .lang-btn {
+      width: auto;
+      margin: 0;
+      padding: 4px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: transparent;
+      color: #e6f4f1;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: #f59e0b;
+      color: #111827;
+    }
+
+    .lang-btn:hover:not(.active) {
+      border-color: #fde68a;
     }
 
     .hero {
@@ -147,7 +184,7 @@
       text-align: center;
       font-weight: 700;
       font-size: 1.12rem;
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto 28px;
     }
 
@@ -236,8 +273,8 @@
       font-size: 1.02rem;
     }
 
-    input, select, button {
-      font-family: "Times New Roman", Times, Georgia, serif;
+    input, select, form button {
+      font-family: "Times New Roman", Times, Georgia, "Nyala", "Abyssinica SIL", serif;
       width: 100%;
       padding: 11px 12px;
       margin-top: 6px;
@@ -247,7 +284,7 @@
       background: #fcfcfb;
     }
 
-    button {
+    form button {
       background: #0f766e;
       color: #fff;
       border: none;
@@ -256,7 +293,7 @@
       cursor: pointer;
     }
 
-    button:hover {
+    form button:hover {
       background: #115e59;
     }
 
@@ -305,19 +342,23 @@
       background: #0088cc;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
       header {
-        padding: 16px;
+        padding: 14px;
         text-align: center;
         justify-content: center;
       }
 
       header h1 {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
+      }
+
+      .nav-group {
+        justify-content: center;
       }
 
       nav a {
-        margin: 5px 8px;
+        margin: 4px 6px;
         display: inline-block;
       }
 
@@ -348,38 +389,45 @@
 
 <body id="home">
 
-  <div class="demo-banner">
+  <div class="demo-banner" data-i18n="demoBanner">
     Sample Website Proposal — Using repo sample assets (excluding owner &amp; banner files).
   </div>
 
   <header>
     <div class="brand">
       <img src="logo.PNG" alt="Saja Medium Clinic logo" class="brand-logo" />
-      <h1>Saja Medium Clinic | ሳጃ መካከለኛ ክሊኒክ</h1>
+      <h1 data-i18n="siteTitle">Saja Medium Clinic | ሳጃ መካከለኛ ክሊኒክ</h1>
     </div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#services">Our Services</a>
-      <a href="#contact">Contact</a>
-      <a href="#about">About Us</a>
-    </nav>
+
+    <div class="nav-group">
+      <nav>
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#services" data-i18n="navServices">Our Services</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#about" data-i18n="navAbout">About Us</a>
+      </nav>
+
+      <div class="lang-switcher" role="group" aria-label="Language selection">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="am">አማርኛ</button>
+        <button type="button" class="lang-btn" data-lang="om">Afaan Oromoo</button>
+      </div>
+    </div>
   </header>
 
   <section class="hero">
-    <h2>Saja Medium Clinic</h2>
-    <p>
-      ሳጃ መካከለኛ ክሊኒክ —
-      Open Mon – Sunday, 24/7 |
-      Modern Diagnostics &amp; Experienced Community Care
+    <h2 data-i18n="heroTitle">Saja Medium Clinic</h2>
+    <p data-i18n="heroSubtitle">
+      ሳጃ መካከለኛ ክሊኒክ — Open Mon – Sunday, 24/7 | Modern Diagnostics &amp; Experienced Community Care
     </p>
-    <a href="#contact" class="btn">Book Appointment</a>
-    <a href="tel:+251935107430" class="btn btn-outline">Call Now</a>
+    <a href="#contact" class="btn" data-i18n="btnBook">Book Appointment</a>
+    <a href="tel:+251935107430" class="btn btn-outline" data-i18n="btnCall">Call Now</a>
   </section>
 
   <!-- MEDICAL SERVICES -->
   <section id="services" class="section">
-    <h3>Our Medical Services</h3>
-    <div class="walkin-banner">
+    <h3 data-i18n="servicesHeading">Our Medical Services</h3>
+    <div class="walkin-banner" data-i18n="walkinBanner">
       Lifeline Clinic — Accepting New Patients &amp; Walk-Ins Welcome
     </div>
 
@@ -390,8 +438,8 @@
           alt="General medical consultation"
           class="card-img"
         />
-        <h4>General Consultation</h4>
-        <p>Routine check-ups, fever management, blood pressure monitoring, and chronic care follow-ups.</p>
+        <h4 data-i18n="srv1Title">General Consultation</h4>
+        <p data-i18n="srv1Desc">Routine check-ups, fever management, blood pressure monitoring, and chronic care follow-ups.</p>
       </div>
 
       <div class="card">
@@ -400,8 +448,8 @@
           alt="Pediatrics care"
           class="card-img"
         />
-        <h4>Pediatrics</h4>
-        <p>Child growth monitoring, vaccinations, and specialized pediatric illness treatment.</p>
+        <h4 data-i18n="srv2Title">Pediatrics</h4>
+        <p data-i18n="srv2Desc">Child growth monitoring, vaccinations, and specialized pediatric illness treatment.</p>
       </div>
 
       <div class="card">
@@ -410,8 +458,8 @@
           alt="Laboratory and diagnostics"
           class="card-img"
         />
-        <h4>Lab &amp; Diagnostics</h4>
-        <p>Fast blood tests, urinalysis, and ultrasound screening conducted on-site.</p>
+        <h4 data-i18n="srv3Title">Lab &amp; Diagnostics</h4>
+        <p data-i18n="srv3Desc">Fast blood tests, urinalysis, and ultrasound screening conducted on-site.</p>
       </div>
 
       <div class="card">
@@ -420,35 +468,31 @@
           alt="Dental care services"
           class="card-img"
         />
-        <h4>Dental Care</h4>
-        <p>Professional cleanings, fillings, extractions, and preventive oral check-ups.</p>
+        <h4 data-i18n="srv4Title">Dental Care</h4>
+        <p data-i18n="srv4Desc">Professional cleanings, fillings, extractions, and preventive oral check-ups.</p>
       </div>
     </div>
   </section>
 
   <!-- ABOUT US / OWNER -->
   <section id="about" class="section">
-    <h3>About Us &amp; Clinic Founder</h3>
+    <h3 data-i18n="aboutHeading">About Us &amp; Clinic Founder</h3>
     <div class="owner-box">
       <img
         src="edimeaelem.png"
         alt="Edimealem, owner of Saja Medium Clinic"
       />
       <div>
-        <span class="badge">Established May 20, 2015 • Proposal Sample Profile</span>
-        <h4>Edimealem</h4>
-        <p>
-          Founder &amp; Owner of <strong>Saja Medium Clinic (ሳጃ መካከለኛ ክሊኒክ)</strong>.
-          Since <strong>May 20, 2015</strong>, our clinic has stood for trusted neighborhood care—combining
-          modern diagnostics, attentive clinicians, and a calm, respectful space where families feel heard from
-          the moment they walk through the door.
+        <span class="badge" data-i18n="aboutBadge">Established May 20, 2015 • Proposal Sample Profile</span>
+        <h4 data-i18n="ownerName">Edimealem</h4>
+        <p data-i18n="aboutP1">
+          Founder &amp; Owner of Saja Medium Clinic (ሳጃ መካከለኛ ክሊኒክ). Since May 20, 2015, our clinic has stood for trusted neighborhood care—combining modern diagnostics, attentive clinicians, and a calm, respectful space where families feel heard from the moment they walk through the door.
         </p>
-        <p style="margin-top: 10px;">
-          Whether a patient comes in for a routine check-up, pediatric guidance, or same-day lab clarity,
-          our promise remains simple: accurate answers, compassionate hands, and care around the clock.
+        <p style="margin-top: 10px;" data-i18n="aboutP2">
+          Whether a patient comes in for a routine check-up, pediatric guidance, or same day lab clarity, our promise remains simple: accurate answers, compassionate hands, and care around the clock.
         </p>
-        <p style="margin-top: 12px; font-size: 0.92rem; color: #64748b;">
-          <em>Note: Sample proposal layout excluding previous owner and banner files.</em>
+        <p style="margin-top: 12px; font-size: 0.92rem; color: #64748b;" data-i18n="aboutNote">
+          Sample proposal layout excluding previous owner and banner files.
         </p>
       </div>
     </div>
@@ -456,7 +500,7 @@
 
   <!-- CLINIC FACILITY -->
   <section id="gallery" class="section">
-    <h3>Clinic Facility &amp; Environment</h3>
+    <h3 data-i18n="galleryHeading">Clinic Facility &amp; Environment</h3>
     <div class="grid">
       <div class="card">
         <img
@@ -464,8 +508,8 @@
           alt="Saja Medium Clinic compound and entrance"
           class="card-img"
         />
-        <h4>Clinic Compound</h4>
-        <p>Main building, entrance, and patient waiting area.</p>
+        <h4 data-i18n="gal1Title">Clinic Compound</h4>
+        <p data-i18n="gal1Desc">Main building, entrance, and patient waiting area.</p>
       </div>
 
       <div class="card">
@@ -474,8 +518,8 @@
           alt="Saja Medium Clinic event and community gathering"
           class="card-img"
         />
-        <h4>Facility &amp; Community</h4>
-        <p>Expanded medium clinic facility serving local families.</p>
+        <h4 data-i18n="gal2Title">Facility &amp; Community</h4>
+        <p data-i18n="gal2Desc">Expanded medium clinic facility serving local families.</p>
       </div>
 
       <div class="card">
@@ -484,49 +528,47 @@
           alt="Clinic background visual"
           class="card-img"
         />
-        <h4>Clinic Overview</h4>
-        <p>Clean, organized environment for routine and urgent care.</p>
+        <h4 data-i18n="gal3Title">Clinic Overview</h4>
+        <p data-i18n="gal3Desc">Clean, organized environment for routine and urgent care.</p>
       </div>
     </div>
   </section>
 
   <!-- CONTACT / APPOINTMENT FORM -->
   <section id="contact" class="section">
-    <h3>Contact &amp; Request an Appointment</h3>
-    <form onsubmit="alert('Thank you! Your sample appointment request was received.'); return false;">
-      <label for="name">Full Name</label>
+    <h3 data-i18n="contactHeading">Contact &amp; Request an Appointment</h3>
+    <form id="apptForm">
+      <label for="name" data-i18n="labelName">Full Name</label>
       <input type="text" id="name" placeholder="Enter your name" required />
 
-      <label for="phone">Phone Number</label>
+      <label for="phone" data-i18n="labelPhone">Phone Number</label>
       <input type="tel" id="phone" placeholder="09..." required />
 
-      <label for="dept">Department</label>
+      <label for="dept" data-i18n="labelDept">Department</label>
       <select id="dept">
-        <option>General Consultation</option>
-        <option>Pediatrics</option>
-        <option>Lab &amp; Diagnostics</option>
-        <option>Dental Care</option>
+        <option value="general" data-i18n="optGeneral">General Consultation</option>
+        <option value="pediatrics" data-i18n="optPediatrics">Pediatrics</option>
+        <option value="lab" data-i18n="optLab">Lab &amp; Diagnostics</option>
+        <option value="dental" data-i18n="optDental">Dental Care</option>
       </select>
 
-      <label for="day">Preferred Day</label>
+      <label for="day" data-i18n="labelDay">Preferred Day</label>
       <input type="date" id="day" required />
 
-      <button type="submit">Send Request</button>
+      <button type="submit" data-i18n="btnSubmit">Send Request</button>
     </form>
   </section>
 
   <footer>
-    <p>
-      <strong>Saja Medium Clinic (ሳጃ መካከለኛ ክሊኒክ)</strong>
-      | Addis Abeba – Jimma, Saja town
-      | Phone: +251 935107430
+    <p data-i18n="footerAddr">
+      Saja Medium Clinic (ሳጃ መካከለኛ ክሊኒክ) | Addis Abeba – Jimma, Saja town | Phone: +251 935107430
     </p>
     <p style="margin-top: 8px;">
-      Owner / Contact: Edimealem —
+      <span data-i18n="footerOwner">Owner / Contact: Edimealem —</span>
       <a href="https://t.me/Edimealem" target="_blank" rel="noopener noreferrer">Telegram</a> |
       <a href="https://wa.me/251935107430?s=t" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </p>
-    <p style="margin-top: 8px; font-size: 0.9rem; color: #94a3b8;">
+    <p style="margin-top: 8px; font-size: 0.9rem; color: #94a3b8;" data-i18n="footerNote">
       Official phone number, Google Maps location, and clinic photos will be finalized upon approval.
     </p>
   </footer>
@@ -545,10 +587,204 @@
       class="float-btn whatsapp-btn"
       target="_blank"
       rel="noopener noreferrer"
+      data-i18n="floatWhatsapp"
     >
       WhatsApp Us
     </a>
   </div>
+
+  <script>
+    const translations = {
+      en: {
+        demoBanner: "Sample Website Proposal — Using repo sample assets (excluding owner & banner files).",
+        siteTitle: "Saja Medium Clinic | ሳጃ መካከለኛ ክሊኒክ",
+        navHome: "Home",
+        navServices: "Our Services",
+        navContact: "Contact",
+        navAbout: "About Us",
+        heroTitle: "Saja Medium Clinic",
+        heroSubtitle: "ሳጃ መካከለኛ ክሊኒክ — Open Mon – Sunday, 24/7 | Modern Diagnostics & Experienced Community Care",
+        btnBook: "Book Appointment",
+        btnCall: "Call Now",
+        servicesHeading: "Our Medical Services",
+        walkinBanner: "Lifeline Clinic Accepting New Patients & Walk-Ins Welcome",
+        srv1Title: "General Consultation",
+        srv1Desc: "Routine check-ups, fever management, blood pressure monitoring, and chronic care follow-ups.",
+        srv2Title: "Pediatrics",
+        srv2Desc: "Child growth monitoring, vaccinations, and specialized pediatric illness treatment.",
+        srv3Title: "Lab & Diagnostics",
+        srv3Desc: "Fast blood tests, urinalysis, and ultrasound screening conducted on-site.",
+        srv4Title: "Dental Care",
+        srv4Desc: "Professional cleanings, fillings, extractions, and preventive oral check-ups.",
+        aboutHeading: "About Us & Clinic Founder",
+        aboutBadge: "Established May 20, 2015 • Proposal Sample Profile",
+        ownerName: "Edimealem",
+        aboutP1: "Founder & Owner of Saja Medium Clinic (ሳጃ መካከለኛ ክሊኒክ). Since May 20, 2015, our clinic has stood for trusted neighborhood care combining modern diagnostics, attentive clinicians, and a calm, respectful space where families feel heard from the moment they walk through the door.",
+        aboutP2: "Whether a patient comes in for a routine check-up, pediatric guidance, or same-day lab clarity, our promise remains simple: accurate answers, compassionate hands, and care around the clock.",
+        aboutNote: "Sample proposal layout excluding previous owner and banner files.",
+        galleryHeading: "Clinic Facility & Environment",
+        gal1Title: "Clinic Compound",
+        gal1Desc: "Main building, entrance, and patient waiting area.",
+        gal2Title: "Facility & Community",
+        gal2Desc: "Expanded medium clinic facility serving local families.",
+        gal3Title: "Clinic Overview",
+        gal3Desc: "Clean, organized environment for routine and urgent care.",
+        contactHeading: "Contact & Request an Appointment",
+        labelName: "Full Name",
+        placeholderName: "Enter your name",
+        labelPhone: "Phone Number",
+        labelDept: "Department",
+        optGeneral: "General Consultation",
+        optPediatrics: "Pediatrics",
+        optLab: "Lab & Diagnostics",
+        optDental: "Dental Care",
+        labelDay: "Preferred Day",
+        btnSubmit: "Send Request",
+        alertMsg: "Thank you! Your sample appointment request was received.",
+        footerAddr: "Saja Medium Clinic (ሳጃ መካከለኛ ክሊኒክ) | Addis Abeba – Jimma, Saja town | Phone: +251 935107430",
+        footerOwner: "Owner / Contact: Edimealem —",
+        footerNote: "Official phone number, Google Maps location, and clinic photos will be finalized upon approval.",
+        floatWhatsapp: "WhatsApp Us"
+      },
+      am: {
+        demoBanner: "የናሙና ድረ-ገጽ ፕሮፖዛል ለቅድመ እይታ የተዘጋጀ።",
+        siteTitle: "ሳጃ መካከለኛ ክሊኒክ | Saja Medium Clinic",
+        navHome: "መነሻ",
+        navServices: "አገልግሎቶቻችን",
+        navContact: "ያግኙን",
+        navAbout: "ስለ እኛ",
+        heroTitle: "ሳጃ መካከለኛ ክሊኒክ",
+        heroSubtitle: "ከሰኞ – እሁድ 24 ሰዓት ክፍት | ዘመናዊ የላቦራቶሪ ምርመራ እና ልምድ ያለው የማህበረሰብ ሕክምና",
+        btnBook: "ቀጠሮ ይያዙ",
+        btnCall: "አሁኑኑ ይደውሉ",
+        servicesHeading: "የሕክምና አገልግሎቶቻችን",
+        walkinBanner: "አዲስ ታካሚዎችን እንቀበላለን ያለ ቀጠሮ መምጣት ይቻላል",
+        srv1Title: "አጠቃላይ ሕክምና",
+        srv1Desc: "መደበኛ የጤና ምርመራ፣ የትኩሳት እና የደም ግፊት ክትትል እንዲሁም ሥር የሰደዱ በሽታዎች ሕክምና።",
+        srv2Title: "የሕፃናት ሕክምና",
+        srv2Desc: "የሕፃናት እድገት ክትትል፣ ክትባቶች እና ልዩ የሕፃናት በሽታዎች ሕክምና።",
+        srv3Title: "ላቦራቶሪ እና ምርመራ",
+        srv3Desc: "ፈጣን የደም፣ የሽንት እና የአልትራሳውንድ ምርመራዎች በክሊኒካችን።",
+        srv4Title: "የጥርስ ሕክምና",
+        srv4Desc: "የጥርስ ጽዳት፣ መሙላት፣ መንቀል እና የመከላከያ የአፍ ጤና ምርመራ።",
+        aboutHeading: "ስለ እኛ እና መሥራች",
+        aboutBadge: "የተመሠረተው ግንቦት 20, 2015 • የናሙና መገለጫ",
+        ownerName: "እድሜአለም (Edimealem)",
+        aboutP1: "የሳጃ መካከለኛ ክሊኒክ መሥራችና ባለቤት። ከግንቦት 20, 2015 ጀምሮ ክሊኒካችን ዘመናዊ ምርመራዎችን፣ ትኩረት የሚሰጡ ባለሙያዎችን እና ቤተሰቦች የሚከበሩበት ሰላማዊ አካባቢን በማጣመር የታመነ የአካባቢ ጤና አገልግሎት ሲሰጥ ቆይቷል።",
+        aboutP2: "ለመደበኛ ምርመራ፣ ለሕፃናት እንክብካቤ ወይም ለፈጣን የላቦራቶሪ ውጤት ቢመጡም ቃል ኪዳናችን ግልጽ ነው፦ ትክክለኛ መልስ፣ አዛኝ እጆች እና የ24 ሰዓት እንክብካቤ።",
+        aboutNote: "ይህ የፕሮፖዛል ናሙና አቀማመጥ ነው።",
+        galleryHeading: "የክሊኒኩ ሕንፃ እና አካባቢ",
+        gal1Title: "የክሊኒኩ ግቢ",
+        gal1Desc: "ዋናው ሕንፃ፣ መግቢያ እና የታካሚዎች መቆያ።",
+        gal2Title: "ሕንፃ እና ማህበረሰብ",
+        gal2Desc: "የአካባቢውን ቤተሰቦች የሚያገለግል ሰፊ መካከለኛ ክሊኒክ።",
+        gal3Title: "የክሊኒኩ አጠቃላይ እይታ",
+        gal3Desc: "ለመደበኛ እና አስቸኳይ ሕክምና ንጹህ እና የተደራጀ አካባቢ።",
+        contactHeading: "ያግኙን እና ቀጠሮ ይጠይቁ",
+        labelName: "ሙሉ ስም",
+        placeholderName: "ስምዎን ያስገቡ",
+        labelPhone: "ስልክ ቁጥር",
+        labelDept: "የሕክምና ክፍል",
+        optGeneral: "አጠቃላይ ሕክምና",
+        optPediatrics: "የሕፃናት ሕክምና",
+        optLab: "ላቦራቶሪ እና ምርመራ",
+        optDental: "የጥርስ ሕክምና",
+        labelDay: "የሚመርጡት ቀን",
+        btnSubmit: "ጥያቄ ላክ",
+        alertMsg: "እናመሰግናለን! የቀጠሮ ጥያቄዎ ደርሶናል።",
+        footerAddr: "ሳጃ መካከለኛ ክሊኒክ | አዲስ አበባ – ጅማ፣ ሳጃ ከተማ | ስልክ፡ +251 935107430",
+        footerOwner: "ባለቤት / መገኛ፡ እድሜአለም ",
+        footerNote: "ትክክለኛው ስልክ ቁጥር፣ የጉግል ካርታ አድራሻ እና ፎቶዎች ከጸደቀ በኋላ ይካተታሉ።",
+        floatWhatsapp: "ዋትስአፕ"
+      },
+      om: {
+        demoBanner: "Saampila Yaada Marsariitii — Ilaalcha duraaf qophaa'e.",
+        siteTitle: "Kiliinika Giddugaleessaa Sajjaa | Saja Medium Clinic",
+        navHome: "Fuula Duraa",
+        navServices: "Tajaajila Keenya",
+        navContact: "Nu Quunnamaa",
+        navAbout: "Waa'ee Keenya",
+        heroTitle: "Kiliinika Giddugaleessaa Sajjaa",
+        heroSubtitle: "Wiixata – Dilbata, Sa'aatii 24 | Qorannoo Ammayyaa fi Kunuunsa Hawaasaa Muuxannoo Qabu",
+        btnBook: "Beellama Qabadhaa",
+        btnCall: "Amma Bilbilaa",
+        servicesHeading: "Tajaajila Fayyaa Keenya",
+        walkinBanner: "Dhukkubsattoota Haaraa Ni Simanna — Beellama Malees Dhufuu Dandeessu",
+        srv1Title: "Gorsaafi Yaala Waliigalaa",
+        srv1Desc: "Qorannoo yeroo hunda, yaala ho'a qaamaa, hordoffii dhiibbaa dhiigaa fi dhukkuboota yeroo dheeraa.",
+        srv2Title: "Yaala Daa'immanii",
+        srv2Desc: "Hordoffii guddina daa'immanii, talaallii fi yaala addaa dhukkuboota daa'immanii.",
+        srv3Title: "Laabiraatorii fi Qorannoo",
+        srv3Desc: "Qorannoo dhiigaa, fincaanii fi altraasaawundii saffisaa achuma kiliinikatti.",
+        srv4Title: "Yaala Ilkaanii",
+        srv4Desc: "Qulqulleessuu ilkaanii, guutuu, buqqisuu fi qorannoo fayyaa afaanii.",
+        aboutHeading: "Waa'ee Keenya fi Hundeessaa",
+        aboutBadge: "Caamsaa 20, 2015 Kan Hundeeffame • Saampila",
+        ownerName: "Idmee'aalem (Edimealem)",
+        aboutP1: "Hundeessaa fi Abbaa Qabeenyaa Kiliinika Giddugaleessaa Sajjaa. Caamsaa 20, 2015 irraa eegalee kiliinikiin keenya qorannoo ammayyaa, ogeeyyii xiyyeeffannoo kennanii fi bakka kabaja qabu walitti fiduun tajaajila fayyaa amanamaa hawaasaaf kennaa tureera.",
+        aboutP2: "Qorannoo idileef, gorsa daa'immaniif ykn bu'aa laabiraatorii guyyaadhuma sanaaf yoo dhuftan, waadaan keenya ifaadha: deebii sirrii, kunuunsa gara laafinaa fi tajaajila sa'aatii 24.",
+        aboutNote: "Kuni qophii saampila yaadaa (proposal) qofa.",
+        galleryHeading: "Ijaarsa Kiliinikichaa fi Naannoo",
+        gal1Title: "Mooraa Kiliinikichaa",
+        gal1Desc: "Gamoo guddaa, seensa fi bakka turtii dhukkubsattootaa.",
+        gal2Title: "Dhaabbata fi Hawaasa",
+        gal2Desc: "Kiliinika giddugaleessaa bal'aa maatii naannoo tajaajilu.",
+        gal3Title: "Ilaalcha Waliigalaa",
+        gal3Desc: "Naannoo qulqulluu fi qindaa'aa yaala idilee fi ariifachiisaaf.",
+        contactHeading: "Nu Quunnamaa & Beellama Gaafadhaa",
+        labelName: "Maqaa Guutuu",
+        placeholderName: "Maqaa keessan galchaa",
+        labelPhone: "Lakkoofsa Bilbilaa",
+        labelDept: "Kutaa Yaalaa",
+        optGeneral: "Gorsaafi Yaala Waliigalaa",
+        optPediatrics: "Yaala Daa'immanii",
+        optLab: "Laabiraatorii fi Qorannoo",
+        optDental: "Yaala Ilkaanii",
+        labelDay: "Guyyaa Filattan",
+        btnSubmit: "Gaaffii Ergi",
+        alertMsg: "Galatoomaa! Gaaffiin beellama keessanii nu ga'eera.",
+        footerAddr: "Kiliinika Giddugaleessaa Sajjaa | Finfinnee – Jimmaa, Magaalaa Sajjaa | Bilbila: +251 935107430",
+        footerOwner: "Abbaa Qabeenyaa / Quunnamtii: Edimealem —",
+        footerNote: "Lakkoofsi bilbilaa sirrii, bakki Google Maps fi suuraaleen kiliinikichaa erga mirkanaa'een booda ni itti dabalamu.",
+        floatWhatsapp: "WhatsApp"
+      }
+    };
+
+    let currentLang = "en";
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) {
+          el.textContent = t[key];
+        }
+      });
+
+      const nameInput = document.getElementById("name");
+      if (nameInput && t.placeholderName) {
+        nameInput.placeholder = t.placeholderName;
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setLanguage(btn.getAttribute("data-lang"));
+      });
+    });
+
+    document.getElementById("apptForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert(translations[currentLang].alertMsg);
+    });
+  </script>
 
 </body>
 </html>
