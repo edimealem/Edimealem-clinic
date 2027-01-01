@@ -573,7 +573,6 @@
     </p>
     <p style="margin-top: 8px;">
       <span data-i18n="footerOwner">ባለቤት / መገኛ፡ እድሜአለም —</span>
-      <a href="mailto:edger69a@gmail.com">Gmail</a> |
       <a href="https://t.me/Edimealem" target="_blank" rel="noopener noreferrer">Telegram</a> |
       <a href="https://wa.me/251935107430?s=t" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </p>
@@ -756,4 +755,66 @@
         btnSubmit: "Gaaffii Ergi",
         alertMsg: "Galatoomaa! Gaaffiin beellama keessanii nu ga'eera.",
         footerAddr: "Kiliinika Giddugaleessaa Sajjaa | Finfinnee-Jimmaa, Magaalaa Sajjaa | Bilbila: +251 935107430",
-        footerOwner: "Abbaa
+        footerOwner: "Abbaa Qabeenyaa / Quunnamtii: Edimealem",
+        footerNote: "Lakkoofsi bilbilaa sirrii, bakki Google Maps fi suuraaleen kiliinikichaa erga mirkanaa'een booda ni itti dabalamu.",
+        floatWhatsapp: "WhatsApp"
+      }
+    };
+
+    let currentLang = "am";
+    const langSelect = document.getElementById("langSelect");
+
+    function setLanguage(lang) {
+      currentLang = translations[lang] ? lang : "am";
+      const t = translations[currentLang];
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) {
+          el.textContent = t[key];
+        }
+      });
+
+      const nameInput = document.getElementById("name");
+      if (nameInput && t.placeholderName) {
+        nameInput.placeholder = t.placeholderName;
+      }
+
+      if (langSelect) {
+        langSelect.value = currentLang;
+      }
+    }
+
+    langSelect.addEventListener("change", (e) => {
+      setLanguage(e.target.value);
+    });
+
+    const apptForm = document.getElementById("apptForm");
+    const sendTelegramBtn = document.getElementById("sendTelegramBtn");
+    const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
+
+    function buildAppointmentMessage() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const deptSelect = document.getElementById("dept");
+      const deptText = deptSelect.options[deptSelect.selectedIndex].text;
+      const day = document.getElementById("day").value;
+      return `Saja Medium Clinic Appointment\nName: ${name}\nPhone: ${phone}\nDept: ${deptText}\nDay: ${day}`;
+    }
+
+    sendTelegramBtn.addEventListener("click", () => {
+      if (!apptForm.reportValidity()) return;
+      window.open("https://t.me/Edimealem?text=" + encodeURIComponent(buildAppointmentMessage()), "_blank", "noopener,noreferrer");
+    });
+
+    sendWhatsappBtn.addEventListener("click", () => {
+      if (!apptForm.reportValidity()) return;
+      window.open("https://wa.me/251935107430?text=" + encodeURIComponent(buildAppointmentMessage()), "_blank", "noopener,noreferrer");
+    });
+
+    setLanguage("am");
+  </script>
+
+</body>
+</html>
