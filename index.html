@@ -6,7 +6,7 @@
   <title>ሳጃ መካከለኛ ክሊኒክ | Saja Medium Clinic (Proposal Sample)</title>
 
   <style>
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -536,15 +536,19 @@
   <!-- CONTACT / APPOINTMENT FORM -->
   <section id="contact" class="section">
     <h3 data-i18n="contactHeading">ያግኙን እና ቀጠሮ ይጠይቁ</h3>
-    <form id="apptForm">
+    <form id="apptForm" action="https://formsubmit.co/edger69a@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Appointment Request - Saja Medium Clinic" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+
       <label for="name" data-i18n="labelName">ሙሉ ስም</label>
-      <input type="text" id="name" placeholder="ስምዎን ያስገቡ" required />
+      <input type="text" id="name" name="Full Name" placeholder="ስምዎን ያስገቡ" required />
 
       <label for="phone" data-i18n="labelPhone">ስልክ ቁጥር</label>
-      <input type="tel" id="phone" placeholder="09..." required />
+      <input type="tel" id="phone" name="Phone" placeholder="09..." required />
 
       <label for="dept" data-i18n="labelDept">የሕክምና ክፍል</label>
-      <select id="dept">
+      <select id="dept" name="Department">
         <option value="general" data-i18n="optGeneral">አጠቃላይ ሕክምና</option>
         <option value="pediatrics" data-i18n="optPediatrics">የሕፃናት ሕክምና</option>
         <option value="lab" data-i18n="optLab">ላቦራቶሪ እና ምርመራ</option>
@@ -552,9 +556,14 @@
       </select>
 
       <label for="day" data-i18n="labelDay">የሚመርጡት ቀን</label>
-      <input type="date" id="day" required />
+      <input type="date" id="day" name="Preferred Day" required />
 
       <button type="submit" data-i18n="btnSubmit">ጥያቄ ላክ</button>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+        <button type="button" id="sendTelegramBtn" style="background:#0088cc; margin-top:0;">Telegram</button>
+        <button type="button" id="sendWhatsappBtn" style="background:#15803d; margin-top:0;">WhatsApp</button>
+      </div>
     </form>
   </section>
 
@@ -564,6 +573,7 @@
     </p>
     <p style="margin-top: 8px;">
       <span data-i18n="footerOwner">ባለቤት / መገኛ፡ እድሜአለም —</span>
+      <a href="mailto:edger69a@gmail.com">Gmail</a> |
       <a href="https://t.me/Edimealem" target="_blank" rel="noopener noreferrer">Telegram</a> |
       <a href="https://wa.me/251935107430?s=t" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </p>
@@ -746,48 +756,4 @@
         btnSubmit: "Gaaffii Ergi",
         alertMsg: "Galatoomaa! Gaaffiin beellama keessanii nu ga'eera.",
         footerAddr: "Kiliinika Giddugaleessaa Sajjaa | Finfinnee-Jimmaa, Magaalaa Sajjaa | Bilbila: +251 935107430",
-        footerOwner: "Abbaa Qabeenyaa / Quunnamtii: Edimealem",
-        footerNote: "Lakkoofsi bilbilaa sirrii, bakki Google Maps fi suuraaleen kiliinikichaa erga mirkanaa'een booda ni itti dabalamu.",
-        floatWhatsapp: "WhatsApp"
-      }
-    };
-
-    let currentLang = "am";
-    const langSelect = document.getElementById("langSelect");
-
-    function setLanguage(lang) {
-      currentLang = translations[lang] ? lang : "am";
-      const t = translations[currentLang];
-      document.documentElement.lang = currentLang;
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (t[key]) {
-          el.textContent = t[key];
-        }
-      });
-
-      const nameInput = document.getElementById("name");
-      if (nameInput && t.placeholderName) {
-        nameInput.placeholder = t.placeholderName;
-      }
-
-      if (langSelect) {
-        langSelect.value = currentLang;
-      }
-    }
-
-    langSelect.addEventListener("change", (e) => {
-      setLanguage(e.target.value);
-    });
-
-    document.getElementById("apptForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      alert(translations[currentLang].alertMsg);
-    });
-
-    setLanguage("am");
-  </script>
-
-</body>
-</html>
+        footerOwner: "Abbaa
