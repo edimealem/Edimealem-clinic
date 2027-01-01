@@ -42,6 +42,21 @@
       gap: 12px;
     }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #fff;
+      padding: 2px;
+    }
+
     header h1 {
       font-size: 1.45rem;
       font-weight: 700;
@@ -65,7 +80,7 @@
           rgba(15, 23, 42, 0.72),
           rgba(15, 23, 42, 0.72)
         ),
-        url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+        url("background.PNG") center/cover no-repeat;
       color: #fff;
       text-align: center;
       padding: 84px 22px;
@@ -314,11 +329,14 @@
 <body>
 
   <div class="demo-banner">
-    Sample Website Proposal — Using placeholder images for preview. Will be replaced with official clinic photos upon approval.
+    Sample Website Proposal — Using repo sample assets (excluding owner &amp; banner files).
   </div>
 
   <header>
-    <h1>Saja Medium Clinic | ሳጃ መካከለኛ ክሊኒክ</h1>
+    <div class="brand">
+      <img src="logo.PNG" alt="Saja Medium Clinic logo" class="brand-logo" />
+      <h1>Saja Medium Clinic | ሳጃ መካከለኛ ክሊኒክ</h1>
+    </div>
     <nav>
       <a href="#owner">Owner</a>
       <a href="#gallery">Facility</a>
@@ -342,7 +360,7 @@
     <h3>Clinic Founder &amp; Owner</h3>
     <div class="owner-box">
       <img
-        src="Edimealem.png"
+        src="edimeaelem.png"
         alt="Edimealem, owner of Saja Medium Clinic"
       />
       <div>
@@ -353,43 +371,43 @@
           Dedicated to accessible community healthcare, accurate diagnostics, and compassionate patient-centered service.
         </p>
         <p style="margin-top: 12px; font-size: 0.92rem; color: #64748b;">
-          <em>Note: Sample proposal layout using placeholder facility images.</em>
+          <em>Note: Sample proposal layout excluding previous owner and banner files.</em>
         </p>
       </div>
     </div>
   </section>
 
   <section id="gallery" class="section">
-    <h3>Clinic Facility &amp; Environment (Sample Photos)</h3>
+    <h3>Clinic Facility &amp; Environment</h3>
     <div class="grid">
       <div class="card">
         <img
-          src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80"
-          alt="Sample modern clinic reception and hallway"
+          src="clinic-compound.jpg"
+          alt="Saja Medium Clinic compound and entrance"
           class="card-img"
         />
-        <h4>Welcoming Reception</h4>
-        <p>Clean, organized entrance and comfortable waiting area for patients and families.</p>
+        <h4>Clinic Compound</h4>
+        <p>Main building, entrance, and patient waiting area.</p>
       </div>
 
       <div class="card">
         <img
-          src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80"
-          alt="Sample consultation room"
+          src="clinic-event.jpg"
+          alt="Saja Medium Clinic event and community gathering"
           class="card-img"
         />
-        <h4>Consultation Rooms</h4>
-        <p>Private, well-equipped examination rooms designed for thorough medical care.</p>
+        <h4>Facility &amp; Community</h4>
+        <p>Expanded medium clinic facility serving local families.</p>
       </div>
 
       <div class="card">
         <img
-          src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=800&q=80"
-          alt="Sample medical laboratory equipment"
+          src="background.PNG"
+          alt="Clinic background visual"
           class="card-img"
         />
-        <h4>Modern Diagnostics</h4>
-        <p>On-site laboratory and testing equipment for fast, accurate results.</p>
+        <h4>Clinic Overview</h4>
+        <p>Clean, organized environment for routine and urgent care.</p>
       </div>
     </div>
   </section>
